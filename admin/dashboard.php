@@ -20,6 +20,7 @@ $transaksi = mysqli_fetch_assoc(mysqli_query($conn, "SELECT COUNT(*) as total FR
 
     <!-- Bootstrap -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
 
     <style>
         body {
@@ -41,6 +42,10 @@ $transaksi = mysqli_fetch_assoc(mysqli_query($conn, "SELECT COUNT(*) as total FR
         }
         .card {
             border-radius: 15px;
+        }
+        .card:hover {
+            transform: scale(1.05);
+            transition: 0.3s;
         }
     </style>
 </head>
@@ -77,24 +82,36 @@ $transaksi = mysqli_fetch_assoc(mysqli_query($conn, "SELECT COUNT(*) as total FR
             <!-- CARD -->
             <div class="row">
 
+                <!-- MOTOR -->
                 <div class="col-md-4">
-                    <div class="card bg-primary text-white p-3">
-                        <h5>Total Motor</h5>
-                        <h2><?= $motor['total']; ?></h2>
+                    <div class="card bg-primary text-white p-3 d-flex flex-row align-items-center justify-content-between">
+                        <div>
+                            <h5>Total Motor</h5>
+                            <h2><?= $motor['total']; ?></h2>
+                        </div>
+                        <i class="bi bi-bicycle" style="font-size: 40px;"></i>
                     </div>
                 </div>
 
+                <!-- PELANGGAN -->
                 <div class="col-md-4">
-                    <div class="card bg-success text-white p-3">
-                        <h5>Total Pelanggan</h5>
-                        <h2><?= $pelanggan['total']; ?></h2>
+                    <div class="card bg-success text-white p-3 d-flex flex-row align-items-center justify-content-between">
+                        <div>
+                            <h5>Total Pelanggan</h5>
+                            <h2><?= $pelanggan['total']; ?></h2>
+                        </div>
+                        <i class="bi bi-people-fill" style="font-size: 40px;"></i>
                     </div>
                 </div>
 
+                <!-- TRANSAKSI -->
                 <div class="col-md-4">
-                    <div class="card bg-warning text-white p-3">
-                        <h5>Total Transaksi</h5>
-                        <h2><?= $transaksi['total']; ?></h2>
+                    <div class="card bg-warning text-white p-3 d-flex flex-row align-items-center justify-content-between">
+                        <div>
+                            <h5>Total Transaksi</h5>
+                            <h2><?= $transaksi['total']; ?></h2>
+                        </div>
+                        <i class="bi bi-receipt-cutoff" style="font-size: 40px;"></i>
                     </div>
                 </div>
 

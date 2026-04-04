@@ -1,4 +1,5 @@
 <?php
+include 'layout/header.php';
 include '../config/koneksi.php';
 
 $where = "";
@@ -6,7 +7,6 @@ $where = "";
 if (isset($_POST['filter'])) {
     $dari = $_POST['dari'];
     $ke = $_POST['ke'];
-
     $where = "WHERE tanggal_sewa BETWEEN '$dari' AND '$ke'";
 }
 
@@ -17,50 +17,57 @@ JOIN motor m ON t.id_motor = m.id_motor
 JOIN pelanggan p ON t.id_pelanggan = p.id_pelanggan
 $where
 ");
-?>
 
-<h2>Laporan Transaksi Rental Motor</h2>
-
-<form method="POST">
-    Dari Tanggal: <input type="date" name="dari">
-    Sampai Tanggal: <input type="date" name="ke">
-    <button name="filter">Filter</button>
-</form>
-
-<br>
-
-<button onclick="window.print()">🖨️ Cetak</button>
-
-<br><br>
-<?php
+// total pendapatan
 $total = mysqli_fetch_assoc(mysqli_query($conn, "
 SELECT SUM(total_harga) as total FROM transaksi
 "));
 ?>
 
-<h3>Total Pendapatan: Rp <?= $total['total']; ?></h3>
+<h3>Laporan Transaksi</h3>
 
-<table border="1" cellpadding="10">
+<form method="POST" class="row g-3 mb-3">
+    <div class="col-md-3">
+        <input type="date" name="dari" class="form-control">
+    </div>
+    <div class="col-md-3">
+        <input type="date" name="ke" class="form-control">
+    </div>
+    <div class="col-md-3">
+        <button name="filter" class="btn btn-primary">
+            <i class="bi bi-search"></i> Filter
+        </button>
+        <button onclick="window.print()" type="button" class="btn btn-success">
+            <i class="bi bi-printer"></i> Cetak
+        </button>
+    </div>
+</form>
+
+<h5>Total Pendapatan: <span class="text-success">Rp <?= number_format($total['total']); ?></span></h5>
+
+<table class="table table-bordered table-striped">
+<thead class="table-dark">
 <tr>
     <th>No</th>
     <th>Motor</th>
     <th>Pelanggan</th>
-    <th>Tgl Sewa</th>
-    <th>Tgl Kembali</th>
+    <th>Tanggal</th>
     <th>Total</th>
     <th>Status</th>
 </tr>
+</thead>
 
 <?php $no=1; while($row=mysqli_fetch_assoc($query)){ ?>
 <tr>
     <td><?= $no++; ?></td>
     <td><?= $row['nama_motor']; ?></td>
     <td><?= $row['nama']; ?></td>
-    <td><?= $row['tanggal_sewa']; ?></td>
-    <td><?= $row['tanggal_kembali']; ?></td>
-    <td><?= $row['total_harga']; ?></td>
+    <td><?= $row['tanggal_sewa']; ?> - <?= $row['tanggal_kembali']; ?></td>
+    <td>Rp <?= number_format($row['total_harga']); ?></td>
     <td><?= $row['status']; ?></td>
 </tr>
 <?php } ?>
 
 </table>
+
+<?php include 'layout/footer.php'; ?>

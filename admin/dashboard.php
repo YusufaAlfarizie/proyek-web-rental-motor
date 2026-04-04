@@ -87,4 +87,8 @@ $transaksi = mysqli_fetch_assoc(mysqli_query($conn, "SELECT COUNT(*) as total FR
 
 </div>
 
+<a href="motor.php" class="btn btn-outline-primary btn-sm mt-2">
+    Lihat Semua
+</a>
+
 <?php include 'layout/footer.php'; ?>

@@ -21,9 +21,14 @@ if (!isset($_SESSION['login'])) {
         body { overflow-x: hidden; }
 
         .sidebar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 220px;
             height: 100vh;
             background: #343a40;
             color: white;
+            padding: 20px;
         }
 
         .sidebar a {

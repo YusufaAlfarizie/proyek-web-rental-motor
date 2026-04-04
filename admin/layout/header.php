@@ -18,48 +18,70 @@ if (!isset($_SESSION['login'])) {
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
 
     <style>
-        body { overflow-x: hidden; }
+        body {
+            margin: 0;
+            overflow-x: hidden;
+        }
 
+        /* SIDEBAR */
         .sidebar {
             position: fixed;
             top: 0;
             left: 0;
-            width: 220px;
+            width: 250px;
             height: 100vh;
             background: #343a40;
             color: white;
             padding: 20px;
         }
 
+        .sidebar h4 {
+            margin-bottom: 20px;
+        }
+
         .sidebar a {
+            display: block;
             color: white;
             text-decoration: none;
-            display: block;
             padding: 10px;
+            border-radius: 8px;
+            margin-bottom: 5px;
         }
 
         .sidebar a:hover {
             background: #495057;
         }
 
+        /* CONTENT */
+        .content {
+            margin-left: 250px;
+            padding: 20px;
+            min-height: 100vh;
+            background: #f8f9fa;
+        }
+
+        /* CARD */
         .card {
             border-radius: 15px;
         }
 
         .card:hover {
-            transform: scale(1.05);
+            transform: translateY(-5px);
             transition: 0.3s;
+        }
+
+        /* GAMBAR */
+        .card img {
+            border-top-left-radius: 10px;
+            border-top-right-radius: 10px;
         }
     </style>
 </head>
 
 <body>
 
-<div class="container-fluid">
-<div class="row">
-
 <!-- SIDEBAR -->
-<div class="col-md-2 sidebar p-3">
+<div class="sidebar">
     <h4>Rental Motor</h4>
     <hr>
 
@@ -74,10 +96,10 @@ if (!isset($_SESSION['login'])) {
 </div>
 
 <!-- CONTENT -->
-<div class="col-md-10 p-4">
+<div class="content">
 
 <!-- NAVBAR -->
-<div class="d-flex justify-content-between mb-4">
+<div class="d-flex justify-content-between align-items-center mb-4">
     <h3>Dashboard</h3>
     <span>Halo, <?= $_SESSION['username']; ?> 👋</span>
 </div>

@@ -11,6 +11,7 @@ $data = mysqli_query($conn, "SELECT * FROM motor");
 <table class="table table-bordered table-striped">
 <tr>
     <th>No</th>
+    <th>Gambar</th>
     <th>Nama</th>
     <th>Merk</th>
     <th>Tahun</th>
@@ -22,6 +23,7 @@ $data = mysqli_query($conn, "SELECT * FROM motor");
 <?php $no=1; while($row=mysqli_fetch_assoc($data)){ ?>
 <tr>
     <td><?= $no++; ?></td>
+    <td><img src="../assets/img/<?= $row['gambar']; ?>" width="80"></td>
     <td><?= $row['nama_motor']; ?></td>
     <td><?= $row['merk']; ?></td>
     <td><?= $row['tahun']; ?></td>

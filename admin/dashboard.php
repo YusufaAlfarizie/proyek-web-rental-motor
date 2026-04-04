@@ -41,4 +41,50 @@ $transaksi = mysqli_fetch_assoc(mysqli_query($conn, "SELECT COUNT(*) as total FR
 
 </div>
 
+<hr>
+
+<h4 class="mt-4 mb-3">Katalog Motor</h4>
+
+<div class="row">
+
+    <?php
+    $data_motor = mysqli_query($conn, "SELECT * FROM motor ORDER BY id_motor DESC LIMIT 6");
+    while($m = mysqli_fetch_assoc($data_motor)) {
+    ?>
+
+    <div class="col-md-4 mb-4">
+        <div class="card shadow-sm">
+
+            <!-- GAMBAR -->
+            <img src="../assets/img/<?= $m['gambar']; ?>" 
+                class="card-img-top" 
+                style="height:180px; object-fit:cover;">
+
+            <div class="card-body">
+
+                <!-- NAMA -->
+                <h6><?= $m['nama_motor']; ?></h6>
+                <small class="text-muted"><?= $m['merk']; ?></small>
+
+                <!-- HARGA -->
+                <p class="text-primary mb-1">
+                    Rp <?= number_format($m['harga_sewa']); ?>/hari
+                </p>
+
+                <!-- STATUS -->
+                <?php if($m['status'] == 'tersedia'){ ?>
+                    <span class="badge bg-success">Tersedia</span>
+                <?php } else { ?>
+                    <span class="badge bg-danger">Disewa</span>
+                <?php } ?>
+
+            </div>
+
+        </div>
+    </div>
+
+    <?php } ?>
+
+</div>
+
 <?php include 'layout/footer.php'; ?>
